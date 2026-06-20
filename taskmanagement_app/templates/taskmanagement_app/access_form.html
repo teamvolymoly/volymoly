@@ -1,0 +1,39 @@
+{% extends "taskmanagement_app/base.html" %}
+
+{% block title %}Update Task Access{% endblock %}
+
+{% block content %}
+<h1>Update Task Access</h1>
+<p class="muted">Permissions for <strong>{{ managed_user.username }}</strong>.</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="can_access_portal" {% if access.can_access_portal %}checked{% endif %}>
+        <span>Can access task portal</span>
+    </label>
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="can_manage_teams" {% if access.can_manage_teams %}checked{% endif %}>
+        <span>Can manage teams</span>
+    </label>
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="can_manage_employees" {% if access.can_manage_employees %}checked{% endif %}>
+        <span>Can manage employees</span>
+    </label>
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="can_manage_tasks" {% if access.can_manage_tasks %}checked{% endif %}>
+        <span>Can manage tasks</span>
+    </label>
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="can_view_reports" {% if access.can_view_reports %}checked{% endif %}>
+        <span>Can view reports</span>
+    </label>
+
+    <button type="submit">Save Task Access</button>
+</form>
+{% endblock %}

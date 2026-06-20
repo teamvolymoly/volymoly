@@ -1,0 +1,55 @@
+{% extends "users_app/admin_base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h1>Dashboard</h1>
+<p class="muted">Login ke baad super admin aur admin dono yahin land karte hain.</p>
+
+<div class="grid">
+    <div class="stat">
+        <h3>Role</h3>
+        <p class="muted">
+            {% if is_super_admin %}
+                Super Admin with full access
+            {% else %}
+                Admin with assigned access
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="stat">
+        <h3>Dashboard Access</h3>
+        <p class="muted">
+            {% if is_super_admin or admin_access.can_view_dashboard %}
+                Allowed
+            {% else %}
+                Not allowed
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="stat">
+        <h3>Admin Management</h3>
+        <p class="muted">
+            {% if is_super_admin %}
+                Full control
+            {% elif admin_access.can_manage_admins %}
+                Allowed
+            {% else %}
+                Not allowed
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="stat">
+        <h3>Task Management App</h3>
+        <p class="muted">Separate app for teams, employees, tasks, updates, and reports.</p>
+        {% if is_super_admin or admin_access.can_access_task_management %}
+            <a class="btn" href="/tasks/admin/dashboard/">Open Task App</a>
+        {% else %}
+            <p class="muted">Not visible for this admin.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

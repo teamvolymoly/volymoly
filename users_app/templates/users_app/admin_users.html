@@ -1,0 +1,50 @@
+{% extends "users_app/admin_base.html" %}
+
+{% block title %}Manage Admins{% endblock %}
+
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+    <div>
+        <h1>Manage Admins</h1>
+        <p class="muted">Yahan se super admin multiple admins create karega aur unka access set karega.</p>
+    </div>
+    <a class="btn" href="{% url 'admin_user_create' %}">Create Admin</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Access</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for admin_user in admins %}
+            <tr>
+                <td>{{ admin_user.username }}</td>
+                <td>{{ admin_user.email|default:"-" }}</td>
+                <td>
+                    {% if admin_user.is_superuser %}
+                        Super Admin
+                    {% else %}
+                        Admin
+                    {% endif %}
+                </td>
+                <td>
+                    {% if admin_user.is_superuser %}
+                        Full access
+                    {% else %}
+                        <a class="btn btn-secondary" href="{% url 'admin_user_access' admin_user.id %}">Set Access</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="4">No admin users found.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

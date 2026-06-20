@@ -1,0 +1,35 @@
+{% extends "taskmanagement_app/base.html" %}
+
+{% block title %}Task Dashboard{% endblock %}
+
+{% block content %}
+<h1>Task Dashboard</h1>
+<p class="muted">Yahan se company ki teams, employees, tasks, updates, aur reports manage hongi.</p>
+
+<div class="grid">
+    <div class="stat">
+        <h3>{{ team_count }}</h3>
+        <p class="muted">Teams</p>
+    </div>
+    <div class="stat">
+        <h3>{{ employee_count }}</h3>
+        <p class="muted">Employees</p>
+    </div>
+    <div class="stat">
+        <h3>{{ task_count }}</h3>
+        <p class="muted">Total Tasks</p>
+    </div>
+    <div class="stat">
+        <h3>{{ open_task_count }}</h3>
+        <p class="muted">Open Tasks</p>
+    </div>
+    <div class="stat">
+        <h3>{{ completed_task_count }}</h3>
+        <p class="muted">Completed Tasks</p>
+    </div>
+    <div class="stat">
+        <h3>{{ overdue_task_count }}</h3>
+        <p class="muted">Overdue Tasks</p>
+    </div>
+</div>
+{% endblock %}

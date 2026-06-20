@@ -1,0 +1,41 @@
+{% extends "taskmanagement_app/base.html" %}
+
+{% block title %}Task Access{% endblock %}
+
+{% block content %}
+<h1>Task App Access</h1>
+<p class="muted">Super admin yahan se decide karega kaunsa admin task app use kar sakta hai.</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Access</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for admin_user in admins %}
+            <tr>
+                <td>{{ admin_user.username }}</td>
+                <td>{{ admin_user.email|default:"-" }}</td>
+                <td>
+                    {% if admin_user.is_superuser %}
+                        Super Admin
+                    {% else %}
+                        Admin
+                    {% endif %}
+                </td>
+                <td>
+                    {% if admin_user.is_superuser %}
+                        Full access
+                    {% else %}
+                        <a class="btn btn-secondary" href="{% url 'task_access_update' admin_user.id %}">Set Task Access</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1480" viewBox="0 0 1900 1480">
+  <defs>
+    <style>
+      .bg { fill: #f7f4ed; }
+      .title { font: 700 34px Arial, sans-serif; fill: #1f2937; }
+      .subtitle { font: 400 16px Arial, sans-serif; fill: #4b5563; }
+      .box { fill: #fffdf8; stroke: #2f4f4f; stroke-width: 2; rx: 14; ry: 14; }
+      .decision { fill: #fff7e6; stroke: #8b5e34; stroke-width: 2; }
+      .role { fill: #eaf4ff; stroke: #2b5c8a; stroke-width: 2; rx: 14; ry: 14; }
+      .deny { fill: #fdecec; stroke: #b54747; stroke-width: 2; rx: 14; ry: 14; }
+      .task { fill: #eefaf1; stroke: #2c7a4b; stroke-width: 2; rx: 14; ry: 14; }
+      .report { fill: #f3efff; stroke: #6d4aa2; stroke-width: 2; rx: 14; ry: 14; }
+      .text { font: 600 16px Arial, sans-serif; fill: #111827; }
+      .small { font: 500 14px Arial, sans-serif; fill: #111827; }
+      .label { font: 600 13px Arial, sans-serif; fill: #374151; }
+      .arrow { stroke: #374151; stroke-width: 2.5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#374151" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1900" height="1480"/>
+  <text class="title" x="950" y="50" text-anchor="middle">Volymoly Project Workflow Diagram</text>
+  <text class="subtitle" x="950" y="80" text-anchor="middle">Login, Super Admin, Admin, Task Access, Team, Employee, Task, Updates and Reports</text>
+
+  <rect class="box" x="790" y="120" width="320" height="60"/>
+  <text class="text" x="950" y="157" text-anchor="middle">Admin Login Page</text>
+
+  <polygon class="decision" points="950,220 1080,290 950,360 820,290"/>
+  <text class="text" x="950" y="285" text-anchor="middle">Valid</text>
+  <text class="text" x="950" y="308" text-anchor="middle">Credentials?</text>
+
+  <rect class="deny" x="470" y="250" width="230" height="60"/>
+  <text class="text" x="585" y="286" text-anchor="middle">Show Error Message</text>
+
+  <polygon class="decision" points="950,410 1100,485 950,560 800,485"/>
+  <text class="text" x="950" y="478" text-anchor="middle">Staff or</text>
+  <text class="text" x="950" y="501" text-anchor="middle">Superuser?</text>
+
+  <rect class="deny" x="1180" y="455" width="310" height="60"/>
+  <text class="small" x="1335" y="491" text-anchor="middle">Reject Login: Only Admin Users Allowed</text>
+
+  <rect class="box" x="810" y="610" width="280" height="60"/>
+  <text class="text" x="950" y="646" text-anchor="middle">Admin Dashboard</text>
+
+  <polygon class="decision" points="950,720 1100,795 950,870 800,795"/>
+  <text class="text" x="950" y="788" text-anchor="middle">Role / Access</text>
+  <text class="text" x="950" y="811" text-anchor="middle">Type</text>
+
+  <rect class="role" x="180" y="930" width="280" height="80"/>
+  <text class="text" x="320" y="968" text-anchor="middle">Super Admin</text>
+  <text class="small" x="320" y="992" text-anchor="middle">Full system and task access</text>
+
+  <rect class="role" x="810" y="930" width="280" height="80"/>
+  <text class="text" x="950" y="968" text-anchor="middle">Admin</text>
+  <text class="small" x="950" y="992" text-anchor="middle">Access based on AdminAccess</text>
+
+  <rect class="role" x="1440" y="930" width="300" height="80"/>
+  <text class="text" x="1590" y="968" text-anchor="middle">Task Admin / Staff</text>
+  <text class="small" x="1590" y="992" text-anchor="middle">Access based on TaskManagementAccess</text>
+
+  <rect class="box" x="70" y="1080" width="500" height="230"/>
+  <text class="text" x="320" y="1115" text-anchor="middle">Super Admin Actions</text>
+  <text class="small" x="320" y="1155" text-anchor="middle">Manage Admin Users</text>
+  <text class="small" x="320" y="1190" text-anchor="middle">Create New Admin</text>
+  <text class="small" x="320" y="1225" text-anchor="middle">Assign AdminAccess Permissions</text>
+  <text class="small" x="320" y="1260" text-anchor="middle">Assign TaskManagementAccess Permissions</text>
+  <text class="small" x="320" y="1295" text-anchor="middle">Full Dashboard and Task Portal Access</text>
+
+  <rect class="box" x="640" y="1060" width="560" height="270"/>
+  <text class="text" x="920" y="1095" text-anchor="middle">Admin Actions</text>
+  <text class="small" x="920" y="1135" text-anchor="middle">If can_view_dashboard = Yes -> Open Admin Dashboard</text>
+  <text class="small" x="920" y="1170" text-anchor="middle">If can_manage_admins = Yes -> View/Create Admin Users</text>
+  <text class="small" x="920" y="1205" text-anchor="middle">If can_access_task_management = Yes -> Enter Task Module</text>
+  <text class="small" x="920" y="1240" text-anchor="middle">Else -> Stay limited to allowed admin sections</text>
+  <text class="small" x="920" y="1275" text-anchor="middle">If dashboard access missing -> Logout / Access denied</text>
+
+  <rect class="task" x="1290" y="1060" width="540" height="360"/>
+  <text class="text" x="1560" y="1095" text-anchor="middle">Task Management Module</text>
+  <text class="small" x="1560" y="1135" text-anchor="middle">Task Dashboard -> Team, Employee, Open, Completed, Overdue counts</text>
+  <text class="small" x="1560" y="1170" text-anchor="middle">If can_manage_teams = Yes -> Create / View Teams</text>
+  <text class="small" x="1560" y="1205" text-anchor="middle">If can_manage_employees = Yes -> Create / View Employees</text>
+  <text class="small" x="1560" y="1240" text-anchor="middle">If can_manage_tasks = Yes -> Create Task</text>
+  <text class="small" x="1560" y="1275" text-anchor="middle">Select Team -> Assign Employee -> Set Priority / Status / Dates</text>
+  <text class="small" x="1560" y="1310" text-anchor="middle">Save Task -> Auto-create First Task Update</text>
+  <text class="small" x="1560" y="1345" text-anchor="middle">Task Detail -> Add Update Note -> Change Status -> Update Progress</text>
+  <text class="small" x="1560" y="1380" text-anchor="middle">If can_view_reports = Yes -> Team-wise Reports</text>
+
+  <rect class="report" x="1290" y="560" width="540" height="95"/>
+  <text class="text" x="1560" y="597" text-anchor="middle">Reports Output</text>
+  <text class="small" x="1560" y="628" text-anchor="middle">Employee Count, Total Tasks, Completed Tasks, Open Tasks by Team</text>
+
+  <line class="arrow" x1="950" y1="180" x2="950" y2="220"/>
+  <line class="arrow" x1="820" y1="290" x2="700" y2="290"/>
+  <text class="label" x="735" y="275">No</text>
+  <line class="arrow" x1="585" y1="250" x2="585" y2="170"/>
+  <line class="arrow" x1="585" y1="170" x2="790" y2="170"/>
+
+  <line class="arrow" x1="950" y1="360" x2="950" y2="410"/>
+  <text class="label" x="970" y="390">Yes</text>
+
+  <line class="arrow" x1="1100" y1="485" x2="1180" y2="485"/>
+  <text class="label" x="1128" y="470">No</text>
+
+  <line class="arrow" x1="950" y1="560" x2="950" y2="610"/>
+  <text class="label" x="970" y="590">Yes</text>
+
+  <line class="arrow" x1="950" y1="670" x2="950" y2="720"/>
+  <line class="arrow" x1="800" y1="795" x2="460" y2="970"/>
+  <line class="arrow" x1="950" y1="870" x2="950" y2="930"/>
+  <line class="arrow" x1="1100" y1="795" x2="1440" y2="970"/>
+
+  <line class="arrow" x1="320" y1="1010" x2="320" y2="1080"/>
+  <line class="arrow" x1="950" y1="1010" x2="920" y2="1060"/>
+  <line class="arrow" x1="1590" y1="1010" x2="1560" y2="1060"/>
+
+  <line class="arrow" x1="1200" y1="1190" x2="1290" y2="1190"/>
+  <text class="label" x="1220" y="1175">Task Access</text>
+
+  <line class="arrow" x1="1560" y1="1060" x2="1560" y2="655"/>
+  <text class="label" x="1580" y="860">Reports</text>
+</svg>

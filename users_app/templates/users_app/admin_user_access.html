@@ -1,0 +1,29 @@
+{% extends "users_app/admin_base.html" %}
+
+{% block title %}Admin Access{% endblock %}
+
+{% block content %}
+<h1>Admin Access</h1>
+<p class="muted">Access settings for <strong>{{ managed_user.username }}</strong>.</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="can_view_dashboard" {% if access.can_view_dashboard %}checked{% endif %}>
+        <span>Can view dashboard</span>
+    </label>
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="can_manage_admins" {% if access.can_manage_admins %}checked{% endif %}>
+        <span>Can manage admin list</span>
+    </label>
+
+    <label class="checkbox-row">
+        <input type="checkbox" name="can_access_task_management" {% if access.can_access_task_management %}checked{% endif %}>
+        <span>Show task management</span>
+    </label>
+
+    <button type="submit">Save Access</button>
+</form>
+{% endblock %}

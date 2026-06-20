@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Panel{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --ink: #111827;
+            --muted: #6b7280;
+            --line: #d1d5db;
+            --brand: #1d4ed8;
+            --brand-dark: #1e3a8a;
+            --ok: #166534;
+            --ok-bg: #dcfce7;
+            --warn: #991b1b;
+            --warn-bg: #fee2e2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+        }
+
+        .layout {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, var(--brand-dark), #0f172a);
+            color: #ffffff;
+            padding: 24px 18px;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .role {
+            margin-bottom: 24px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .nav a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 11px 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .content {
+            padding: 28px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+        }
+
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .message {
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .message.success,
+        .message.info {
+            background: var(--ok-bg);
+            color: var(--ok);
+        }
+
+        .message.error {
+            background: var(--warn-bg);
+            color: var(--warn);
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .stat {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .stat h3 {
+            margin: 0 0 8px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 14px 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .btn,
+        button {
+            display: inline-block;
+            border: 0;
+            background: var(--brand);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: #374151;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 840px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">Admin Panel</div>
+            <div class="role">
+                {% if request.user.is_superuser %}
+                    Super Admin
+                {% else %}
+                    Admin
+                {% endif %}
+            </div>
+
+            <nav class="nav">
+                <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+                {% if request.user.is_superuser or current_access and current_access.can_manage_admins %}
+                    <a href="{% url 'admin_users' %}">Manage Admins</a>
+                {% endif %}
+                {% if request.user.is_superuser or current_access and current_access.can_access_task_management %}
+                    <a href="/tasks/admin/dashboard/">Task Management</a>
+                {% endif %}
+                <a href="{% url 'admin_logout' %}">Logout</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message {{ message.tags|default:'info' }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="card">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

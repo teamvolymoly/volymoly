@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Task Management{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #eff6ff;
+            --card: #ffffff;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --line: #cbd5e1;
+            --brand: #0f766e;
+            --brand-dark: #134e4a;
+            --accent: #f59e0b;
+            --error: #b91c1c;
+            --error-bg: #fee2e2;
+            --success: #166534;
+            --success-bg: #dcfce7;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(180deg, #f0fdf4, var(--bg));
+            color: var(--ink);
+        }
+        .layout {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 270px 1fr;
+        }
+        .sidebar {
+            background: linear-gradient(180deg, var(--brand-dark), #0f172a);
+            color: white;
+            padding: 24px 18px;
+        }
+        .brand {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .sub {
+            color: rgba(255,255,255,.78);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 11px 12px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            background: rgba(255,255,255,.08);
+        }
+        .nav a:hover { background: rgba(255,255,255,.16); }
+        .content { padding: 28px; }
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+        }
+        .messages { margin-bottom: 18px; }
+        .message {
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .message.error { background: var(--error-bg); color: var(--error); }
+        .message.success, .message.info { background: var(--success-bg); color: var(--success); }
+        .grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+        .stat {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px;
+        }
+        .muted { color: var(--muted); }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+        .btn, button {
+            display: inline-block;
+            border: 0;
+            background: var(--brand);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .btn-secondary { background: #334155; }
+        .btn-accent { background: var(--accent); color: #111827; }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font: inherit;
+        }
+        textarea { min-height: 120px; resize: vertical; }
+        .row {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .pill {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            font-size: 12px;
+        }
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">Task Management</div>
+            <div class="sub">Separate app controlled by super admin and admin permissions.</div>
+            <nav class="nav">
+                <a href="{% url 'task_dashboard' %}">Dashboard</a>
+                {% if request.user.is_superuser %}
+                    <a href="{% url 'task_access_list' %}">Task Access</a>
+                {% endif %}
+                {% if request.user.is_superuser or task_access and task_access.can_manage_teams %}
+                    <a href="{% url 'team_list' %}">Teams</a>
+                {% endif %}
+                {% if request.user.is_superuser or task_access and task_access.can_manage_employees %}
+                    <a href="{% url 'employee_list' %}">Employees</a>
+                {% endif %}
+                <a href="{% url 'task_list' %}">Tasks</a>
+                {% if request.user.is_superuser or task_access and task_access.can_manage_tasks %}
+                    <a href="{% url 'task_create' %}">Create Task</a>
+                {% endif %}
+                {% if request.user.is_superuser or task_access and task_access.can_view_reports %}
+                    <a href="{% url 'task_reports' %}">Reports</a>
+                {% endif %}
+                <a href="/admin/dashboard/">Back To Admin App</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message {{ message.tags|default:'info' }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="card">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

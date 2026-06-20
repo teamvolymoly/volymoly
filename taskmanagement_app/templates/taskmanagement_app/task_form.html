@@ -1,0 +1,73 @@
+{% extends "taskmanagement_app/base.html" %}
+
+{% block title %}Create Task{% endblock %}
+
+{% block content %}
+<h1>Create Task</h1>
+<p class="muted">Task create karke kisi team ya employee ko assign kiya ja sakta hai.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <label for="title">Task Title</label>
+    <input type="text" id="title" name="title" placeholder="Task title">
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" placeholder="Task details"></textarea>
+
+    <div class="row">
+        <div>
+            <label for="team">Team</label>
+            <select id="team" name="team">
+                <option value="">Select team</option>
+                {% for team in teams %}
+                    <option value="{{ team.id }}">{{ team.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="assigned_to">Assign To Employee</label>
+            <select id="assigned_to" name="assigned_to">
+                <option value="">Optional employee</option>
+                {% for employee in employees %}
+                    <option value="{{ employee.id }}">{{ employee.full_name }} ({{ employee.team.name }})</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <div>
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+                {% for value, label in priority_choices %}
+                    <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                {% for value, label in status_choices %}
+                    <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <div>
+            <label for="start_date">Start Date</label>
+            <input type="date" id="start_date" name="start_date">
+        </div>
+        <div>
+            <label for="due_date">Due Date</label>
+            <input type="date" id="due_date" name="due_date">
+        </div>
+    </div>
+
+    <label for="remarks">Remarks</label>
+    <textarea id="remarks" name="remarks" placeholder="Extra remarks"></textarea>
+
+    <button type="submit">Create Task</button>
+</form>
+{% endblock %}
